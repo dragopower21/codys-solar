@@ -13,10 +13,10 @@ export default function FloatingQuotePill() {
         trackEvent("click_nav_quote");
         open();
       }}
-      className="hidden lg:flex fixed bottom-6 right-6 z-50 items-center gap-2 bg-cta text-cta-foreground px-5 py-3 rounded-full shadow-lg hover:bg-cta/90 hover:shadow-xl transition-all font-semibold text-sm group"
+      className="hidden lg:flex fixed bottom-6 right-6 z-50 items-center gap-2 bg-primary text-primary-foreground px-5 py-3 rounded-full shadow-lg hover:bg-brand-dark hover:shadow-xl transition-all font-medium text-sm"
       aria-label="Get a quote"
     >
-      <MessageSquare className="size-4 group-hover:scale-110 transition-transform" />
+      <MessageSquare className="size-4" />
       Get a Quote
     </button>
   );

@@ -45,7 +45,7 @@ export default function GetQuotePage() {
           {/* Form */}
           <div className="lg:col-span-3">
             <div className="bg-white rounded-2xl shadow-sm border border-border p-6 sm:p-8">
-              <h1 className="text-2xl sm:text-3xl font-bold text-primary mb-2">
+              <h1 className="font-display text-2xl sm:text-3xl text-foreground mb-2">
                 Get Your Free Solar Quote
               </h1>
               <p className="text-muted-foreground mb-8">

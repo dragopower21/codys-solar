@@ -1,33 +1,33 @@
 "use client";
 
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { useQuoteModal } from "@/components/QuoteModal";
-import { ClipboardCheck, Ruler, Wrench } from "lucide-react";
 
 const STEPS = [
   {
-    icon: ClipboardCheck,
-    step: 1,
-    title: "Free Consultation",
+    step: "1",
+    title: "Free consultation",
     description:
       "Tell us about your home and energy needs. We'll review your roof, shading, and utility bill to design a system that actually fits.",
-    color: "from-primary/10 to-secondary",
+    image: "/images/consult.webp",
+    alt: "A solar consultant reviewing a proposal with homeowners at their kitchen table",
   },
   {
-    icon: Ruler,
-    step: 2,
-    title: "Custom Design & Proposal",
+    step: "2",
+    title: "Custom design & proposal",
     description:
       "You'll receive a detailed plan with expected production, savings projections, financing options, and a clear timeline — no obligations.",
-    color: "from-cta/10 to-cta/5",
+    image: "/images/design.webp",
+    alt: "A designer drafting a rooftop solar layout beside a tablet",
   },
   {
-    icon: Wrench,
-    step: 3,
-    title: "Professional Installation",
+    step: "3",
+    title: "Professional installation",
     description:
       "Our NABCEP-certified crews handle everything: permits, installation, inspection, and utility interconnection. Most installs are done in one day.",
-    color: "from-brand-light/10 to-primary/5",
+    image: "/images/crew.webp",
+    alt: "Installers mounting a solar panel on a shingled roof",
   },
 ];
 
@@ -35,53 +35,47 @@ export default function ProcessSteps() {
   const { open } = useQuoteModal();
 
   return (
-    <section id="how-it-works" className="py-16 md:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold text-primary">
-            Three Simple Steps to Solar
+    <section id="how-it-works" className="py-20 md:py-28 bg-background">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-14">
+          <h2 className="font-display text-3xl sm:text-4xl leading-[1.15] text-foreground">
+            Three simple steps to solar
           </h2>
-          <p className="mt-4 text-muted-foreground text-lg">
+          <p className="mt-4 text-muted-foreground text-lg leading-relaxed">
             We&rsquo;ve streamlined the process so you can go from curious to
             powered by the sun as quickly as possible.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 mb-10">
+        <div className="grid md:grid-cols-3 gap-10 md:gap-8 mb-14">
           {STEPS.map((s) => (
-            <div
-              key={s.step}
-              className="rounded-2xl overflow-hidden border border-border shadow-sm"
-            >
-              {/* Image placeholder */}
-              <div
-                className={`aspect-[3/2] bg-gradient-to-br ${s.color} flex items-center justify-center`}
-              >
-                <s.icon className="size-12 text-primary/60" />
+            <div key={s.step}>
+              <div className="relative aspect-[3/2] rounded-lg overflow-hidden mb-5">
+                <Image
+                  src={s.image}
+                  alt={s.alt}
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  className="object-cover"
+                />
               </div>
-              <div className="p-6">
-                <div className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-cta text-cta-foreground text-sm font-bold mb-3">
-                  {s.step}
-                </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  {s.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {s.description}
-                </p>
-              </div>
+              <p className="eyebrow mb-2">Step {s.step}</p>
+              <h3 className="font-display text-xl text-foreground mb-2">
+                {s.title}
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {s.description}
+              </p>
             </div>
           ))}
         </div>
 
-        <div className="text-center">
-          <Button
-            onClick={open}
-            className="bg-cta text-cta-foreground hover:bg-cta/90 font-semibold px-8 h-12 text-base"
-          >
-            Start Your Free Quote
-          </Button>
-        </div>
+        <Button
+          onClick={open}
+          className="bg-cta text-cta-foreground hover:bg-cta/90 rounded-full font-semibold px-8 h-12 text-base"
+        >
+          Start Your Free Quote
+        </Button>
       </div>
     </section>
   );

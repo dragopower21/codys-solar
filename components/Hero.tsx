@@ -1,17 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useQuoteModal } from "@/components/QuoteModal";
 import { trackEvent } from "@/lib/analytics";
-import { ArrowRight, Phone, Shield, Star, Users } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, Phone } from "lucide-react";
 
 const PHONE = process.env.NEXT_PUBLIC_PHONE || "1-800-555-0199";
 
 export default function Hero() {
   const { open } = useQuoteModal();
-  const [heroEmail, setHeroEmail] = useState("");
 
   function handleHeroStart() {
     trackEvent("start_quote");
@@ -19,75 +17,56 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-primary via-brand-dark to-primary min-h-[600px] flex items-center">
-      {/* Background pattern */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(27,111,181,0.4),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(244,180,0,0.1),transparent_50%)]" />
-        {/* Subtle grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)`,
-            backgroundSize: "60px 60px",
-          }}
-        />
-      </div>
+    <section className="relative min-h-[620px] md:min-h-[680px] flex items-end overflow-hidden">
+      {/* Photograph */}
+      <Image
+        src="/images/hero.webp"
+        alt="A craftsman-style home with rooftop solar panels at golden hour"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+      {/* Scrim for legibility */}
+      <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/85 via-brand-dark/35 to-brand-dark/10" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+      <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 md:pb-20 pt-40">
         <div className="max-w-2xl">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white/90 text-sm px-4 py-1.5 rounded-full mb-6 border border-white/10">
-            <Star className="size-3.5 fill-cta text-cta" />
+          <p className="text-sm font-medium tracking-wide text-white/80 mb-4">
             Trusted by 2,000+ homeowners
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight">
-            Power Your Home
+          </p>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] text-white leading-[1.08]">
+            Honest solar,
             <br />
-            with{" "}
-            <span className="text-cta">Affordable Solar</span>
+            done right.
           </h1>
-          <p className="mt-5 text-lg sm:text-xl text-white/80 max-w-xl leading-relaxed">
-            Cody&rsquo;s Solar makes it simple: custom-designed systems,
-            expert installation, and real savings from day one. No gimmicks,
-            no pressure &mdash; just honest solar done right.
+          <p className="mt-5 text-lg text-white/85 max-w-xl leading-relaxed">
+            Custom-designed systems, expert installation, and real savings
+            from day one. No gimmicks, no pressure.
           </p>
 
-          {/* Inline lead capture */}
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 max-w-md">
-            <Input
-              type="email"
-              placeholder="Enter your email to start"
-              value={heroEmail}
-              onChange={(e) => setHeroEmail(e.target.value)}
-              className="h-12 bg-white/10 backdrop-blur-sm border-white/20 text-white placeholder:text-white/50 focus:bg-white/20"
-            />
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <Button
               onClick={handleHeroStart}
-              className="h-12 bg-cta text-cta-foreground hover:bg-cta/90 font-semibold px-6 shrink-0"
+              className="h-12 bg-cta text-cta-foreground hover:bg-cta/90 font-semibold px-7 rounded-full text-base"
             >
-              Get My Quote <ArrowRight className="ml-1 size-4" />
+              Get My Free Quote <ArrowRight className="ml-1 size-4" />
             </Button>
-          </div>
-
-          {/* Trust indicators */}
-          <div className="mt-8 flex flex-wrap items-center gap-6 text-white/60 text-sm">
-            <div className="flex items-center gap-1.5">
-              <Shield className="size-4" />
-              25-Year Warranty
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Users className="size-4" />
-              Licensed &amp; Insured
-            </div>
             <a
               href={`tel:${PHONE.replace(/\D/g, "")}`}
-              className="flex items-center gap-1.5 hover:text-cta transition-colors"
+              className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full border border-white/40 text-white font-medium hover:bg-white/10 transition-colors text-base"
             >
               <Phone className="size-4" />
               {PHONE}
             </a>
+          </div>
+
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-2 text-white/70 text-sm">
+            <span>25-year warranty</span>
+            <span className="hidden sm:inline text-white/30">·</span>
+            <span>Licensed &amp; insured</span>
+            <span className="hidden sm:inline text-white/30">·</span>
+            <span>NABCEP-certified crews</span>
           </div>
         </div>
       </div>

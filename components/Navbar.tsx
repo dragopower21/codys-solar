@@ -5,19 +5,14 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useQuoteModal } from "@/components/QuoteModal";
 import { trackEvent } from "@/lib/analytics";
-import { Menu, X, ChevronDown, Sun } from "lucide-react";
+import { Menu, X, Phone, Sun } from "lucide-react";
+
+const PHONE = process.env.NEXT_PUBLIC_PHONE || "1-800-555-0199";
 
 const NAV_ITEMS = [
   { label: "Why Solar", href: "/#why-solar" },
-  {
-    label: "Our Process",
-    href: "/#how-it-works",
-    children: [
-      { label: "How It Works", href: "/#how-it-works" },
-      { label: "Our Guarantee", href: "/#trust" },
-    ],
-  },
-  { label: "Testimonials", href: "/#testimonials" },
+  { label: "Our Process", href: "/#how-it-works" },
+  { label: "Reviews", href: "/#testimonials" },
   { label: "Resources", href: "/#resources" },
   { label: "FAQ", href: "/#faq" },
 ];
@@ -32,55 +27,45 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
-        {/* Logo */}
+    <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-[4.25rem]">
+        {/* Wordmark */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <div className="bg-cta rounded-lg p-1.5">
-            <Sun className="size-5 text-cta-foreground" />
-          </div>
-          <span className="text-lg font-bold text-primary">
+          <Sun className="size-5 text-cta" strokeWidth={2.25} />
+          <span className="font-display text-xl text-foreground">
             Cody&rsquo;s Solar
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden lg:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-7">
           {NAV_ITEMS.map((item) => (
-            <div key={item.label} className="relative group">
-              <Link
-                href={item.href}
-                className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors rounded-md"
-              >
-                {item.label}
-                {item.children && <ChevronDown className="size-3.5" />}
-              </Link>
-              {item.children && (
-                <div className="absolute top-full left-0 pt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                  <div className="bg-white rounded-lg shadow-lg border border-border py-1 min-w-[180px]">
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.label}
-                        href={child.href}
-                        className="block px-4 py-2 text-sm text-foreground hover:bg-muted hover:text-primary transition-colors"
-                      >
-                        {child.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+            <Link
+              key={item.label}
+              href={item.href}
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {item.label}
+            </Link>
           ))}
         </div>
 
-        {/* Desktop CTA */}
-        <Button
-          onClick={handleCTA}
-          className="hidden lg:inline-flex bg-cta text-cta-foreground hover:bg-cta/90 font-semibold px-6"
-        >
-          Get a Quote
-        </Button>
+        {/* Desktop right side */}
+        <div className="hidden lg:flex items-center gap-5">
+          <a
+            href={`tel:${PHONE.replace(/\D/g, "")}`}
+            className="flex items-center gap-1.5 text-sm font-medium text-foreground hover:opacity-70 transition-opacity"
+          >
+            <Phone className="size-3.5 text-cta" />
+            {PHONE}
+          </a>
+          <Button
+            onClick={handleCTA}
+            className="bg-primary text-primary-foreground hover:bg-brand-dark rounded-full font-medium px-6 h-10"
+          >
+            Get a Quote
+          </Button>
+        </div>
 
         {/* Mobile menu button */}
         <button
@@ -94,36 +79,32 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-border bg-white">
-          <div className="px-4 py-3 space-y-1">
+        <div className="lg:hidden border-t border-border bg-background">
+          <div className="px-4 py-4 space-y-1">
             {NAV_ITEMS.map((item) => (
-              <div key={item.label}>
-                <Link
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-2.5 text-sm font-medium text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors"
-                >
-                  {item.label}
-                </Link>
-                {item.children?.map((child) => (
-                  <Link
-                    key={child.label}
-                    href={child.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="block pl-8 pr-3 py-2 text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {child.label}
-                  </Link>
-                ))}
-              </div>
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="block px-3 py-2.5 text-base text-foreground hover:bg-sand rounded-md transition-colors"
+              >
+                {item.label}
+              </Link>
             ))}
-            <div className="pt-2">
+            <a
+              href={`tel:${PHONE.replace(/\D/g, "")}`}
+              className="flex items-center gap-2 px-3 py-2.5 text-base font-medium text-foreground"
+            >
+              <Phone className="size-4 text-cta" />
+              {PHONE}
+            </a>
+            <div className="pt-2 pb-1">
               <Button
                 onClick={() => {
                   setMobileOpen(false);
                   handleCTA();
                 }}
-                className="w-full bg-cta text-cta-foreground hover:bg-cta/90 font-semibold"
+                className="w-full bg-primary text-primary-foreground hover:bg-brand-dark rounded-full font-medium h-11"
               >
                 Get a Quote
               </Button>

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Fraunces } from "next/font/google";
 import "./globals.css";
 import { QuoteModalProvider } from "@/components/QuoteModal";
-import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StickyMobileBar from "@/components/StickyMobileBar";
@@ -12,6 +11,12 @@ import { Toaster } from "@/components/ui/sonner";
 const geist = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  axes: ["opsz", "SOFT", "WONK"],
 });
 
 export const metadata: Metadata = {
@@ -76,7 +81,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={geist.variable}>
+    <html lang="en" className={`${geist.variable} ${fraunces.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -85,7 +90,6 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased">
         <QuoteModalProvider>
-          <TopBar />
           <Navbar />
           <main className="min-h-screen">{children}</main>
           <Footer />

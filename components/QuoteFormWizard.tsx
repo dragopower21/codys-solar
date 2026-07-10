@@ -623,7 +623,7 @@ function SuccessView({ formData }: { formData: Partial<LeadData> }) {
   return (
     <div className="text-center py-6 space-y-4">
       <CheckCircle2 className="size-16 text-green-500 mx-auto" />
-      <h3 className="text-xl font-bold text-primary">
+      <h3 className="font-display text-xl text-foreground">
         Thank You, {formData.firstName}!
       </h3>
       <p className="text-muted-foreground max-w-sm mx-auto">

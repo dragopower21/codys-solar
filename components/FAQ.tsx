@@ -5,6 +5,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
+const PHONE = process.env.NEXT_PUBLIC_PHONE || "1-800-555-0199";
+
 const FAQS = [
   {
     q: "How much does a residential solar system cost?",
@@ -34,25 +36,34 @@ const FAQS = [
 
 export default function FAQ() {
   return (
-    <section id="faq" className="py-16 md:py-20 bg-muted">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl sm:text-4xl font-bold text-primary">
-            Frequently Asked Questions
-          </h2>
-          <p className="mt-4 text-muted-foreground text-lg">
-            Common questions from homeowners considering solar.
-          </p>
-        </div>
+    <section id="faq" className="py-20 md:py-28 bg-sand">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-[4fr_8fr] gap-10 lg:gap-20">
+          <div>
+            <h2 className="font-display text-3xl sm:text-4xl leading-[1.15] text-foreground">
+              Questions, answered
+            </h2>
+            <p className="mt-4 text-muted-foreground text-lg leading-relaxed">
+              Common questions from homeowners considering solar.
+            </p>
+            <p className="mt-6 text-sm text-muted-foreground">
+              Something else on your mind?{" "}
+              <a
+                href={`tel:${PHONE.replace(/\D/g, "")}`}
+                className="font-medium text-foreground underline underline-offset-4 decoration-cta hover:opacity-70 transition-opacity"
+              >
+                Call us at {PHONE}
+              </a>
+            </p>
+          </div>
 
-        <div className="rounded-2xl bg-white border border-border shadow-sm p-6 sm:p-8">
           <Accordion type="single" collapsible className="w-full">
             {FAQS.map((faq, i) => (
               <AccordionItem key={i} value={`faq-${i}`}>
-                <AccordionTrigger className="text-left text-foreground font-medium text-sm sm:text-base hover:text-primary">
+                <AccordionTrigger className="text-left text-foreground font-medium text-base hover:text-foreground/70">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-sm leading-relaxed">
+                <AccordionContent className="text-muted-foreground text-[0.95rem] leading-relaxed">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>

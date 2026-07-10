@@ -50,7 +50,7 @@ export function QuoteModalProvider({ children }: { children: ReactNode }) {
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="max-w-xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-primary">
+            <DialogTitle className="font-display text-xl text-foreground">
               Get Your Free Solar Quote
             </DialogTitle>
           </DialogHeader>

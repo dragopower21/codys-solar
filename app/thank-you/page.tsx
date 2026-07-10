@@ -12,7 +12,7 @@ export default function ThankYouPage() {
       <div className="max-w-lg mx-auto px-4 py-16 text-center">
         <div className="bg-white rounded-2xl shadow-sm border border-border p-8 sm:p-10">
           <CheckCircle2 className="size-16 text-green-500 mx-auto mb-6" />
-          <h1 className="text-2xl sm:text-3xl font-bold text-primary mb-3">
+          <h1 className="font-display text-2xl sm:text-3xl text-foreground mb-3">
             Thank You!
           </h1>
           <p className="text-muted-foreground mb-6 leading-relaxed">
